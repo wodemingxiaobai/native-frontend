@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mousemove-effects</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    
+    <script>
+        //鼠标移动时生成特效函数
+        function spark(event){
+            let i=document.createElement('i')
+            i.style.left=(event.clientX)+'px'
+            i.style.top=(event.clientY)+'px'
+             i.style.setProperty('--x',getRandomPosition())
+            i.style.setProperty('--y',getRandomPosition())
+            i.style.scale=`${Math.random()*2+1}`
+            document.body.appendChild(i)
+           
+            
+            //过会自动消失
+            setTimeout(() => {
+                document.body.removeChild(i)
+            }, 2000);
+        }
+        function getRandomPosition(){
+            return `${Math.random()*400-200}px`
+        }
+        document.addEventListener('mousemove',spark)
+    </script>
+</body>
+</html>

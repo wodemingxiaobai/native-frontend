@@ -1,0 +1,23 @@
+body{
+    background-color: #0f0e0e;
+    overflow: hidden;
+}
+i{
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background-color: rgb(13, 247, 72);
+    animation: animate 2s linear forwards;
+    pointer-events: none;
+    border-radius: 50%;
+}
+@keyframes animate {
+    0%{
+        opacity: 1;
+        transform: translate(0,0);
+    }
+    100%{
+        opacity: 0;
+        transform: translate(var(--x),var(--y));
+    }
+}
